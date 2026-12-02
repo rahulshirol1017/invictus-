@@ -17,7 +17,7 @@ export const EVENT_CONFIG = {
   venue: 'N2 Lab, Vidya Bhavan',
   durationLabel: '8-Hour Hackathon',
   eventDateLabel: 'DATE TBA (EDITABLE)',
-  countdownTargetIso: '2027-03-20T10:00:00+05:30',
+  countdownTargetIso: '2026-12-11T10:00:00+05:30',
   registrationHours: '9:00 AM – 10:00 AM',
   hackathonHours: '10:00 AM – 6:00 PM',
   coordinates: "15°51'N 74°30'E",
