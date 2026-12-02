@@ -1,0 +1,9 @@
+# Supabase CLI configuration for INVICTUS TECH CLUB Edge Functions
+# Note: Public registration is validated server-side inside register-team.
+# Admin endpoints strictly verify JWT + admin_profiles inside admin-portal.
+
+[functions.register-team]
+verify_jwt = false
+
+[functions.admin-portal]
+verify_jwt = false

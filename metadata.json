@@ -1,0 +1,6 @@
+{
+  "name": "GOA BUILDATHON 2027",
+  "description": "The ultimate 36-hour independent coastal hackathon in Goa, India. Build, ship, and scale working software in January 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

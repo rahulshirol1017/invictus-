@@ -1,0 +1,485 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-pixel: "Press Start 2P", monospace;
+  --font-serif: "Georgia Pro", Georgia, "Times New Roman", serif;
+
+  --color-paper: #F5EED8;
+  --color-paper-2: #EBE4CE;
+  --color-cream: #FFF8E7;
+  --color-ink: #050505;
+  --color-navy: #071426;
+  --color-burgundy: #FF4B18;
+  --color-orange: #FFC247;
+  --color-cobalt: #087FE5;
+  --color-marker: #3BA3F7;
+  --color-slime: #008B69;
+
+  --color-bg: var(--surface, #F5EED8);
+  --color-fg: var(--fg, #050505);
+  --color-line: var(--line, #050505);
+  --color-signal: var(--signal, #FF4B18);
+  --color-card: var(--card, #FFFFFF);
+}
+
+:root {
+  --font-sans-brand: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display-brand: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif-brand: "Georgia Pro", Georgia, "Times New Roman", serif;
+  --font-accent-sans: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-pixel: "Press Start 2P", monospace;
+
+  --paper: #F5EED8;
+  --paper-2: #EBE4CE;
+  --cream: #FFF8E7;
+  --ink: #050505;
+  --navy: #071426;
+  --burgundy: #FF4B18;
+  --burgundy-dk: #D63B10;
+  --orange: #FFC247;
+  --orange-lt: #FFD470;
+  --warm: #FF6B2C;
+  --cobalt: #087FE5;
+  --marker: #3BA3F7;
+  --slime: #008B69;
+  --page: var(--paper);
+
+  --surface: var(--paper);
+  --surface-2: var(--paper-2);
+  --fg: var(--ink);
+  --line: var(--ink);
+  --signal: var(--burgundy);
+  --focus-ring: var(--cobalt);
+  --card: #FFFFFF;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --border: var(--ink);
+  --accent: var(--orange);
+  --primary-foreground: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-brand);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--orange) 65%, transparent);
+  color: var(--ink);
+}
+
+.tone-paper {
+  --surface: var(--paper);
+  --surface-2: var(--paper-2);
+  --fg: var(--ink);
+  --line: var(--ink);
+  --signal: var(--burgundy);
+  --card: #FFFFFF;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.tone-cream {
+  --surface: var(--cream);
+  --surface-2: var(--paper-2);
+  --fg: var(--ink);
+  --line: var(--ink);
+  --signal: var(--burgundy);
+  --card: #FFFFFF;
+  --background: var(--cream);
+  --foreground: var(--ink);
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.tone-ink {
+  --surface: var(--ink);
+  --surface-2: #071426;
+  --fg: var(--paper);
+  --line: var(--cream);
+  --signal: var(--orange);
+  --card: #071426;
+  --background: var(--ink);
+  --foreground: var(--paper);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.tone-orange {
+  --signal: var(--ink);
+  background-color: var(--orange);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-accent-sans), "Arial Narrow", Impact, sans-serif;
+  font-synthesis-weight: none;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), "Press Start 2P", monospace;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-sans-brand);
+}
+
+.font-serif {
+  font-family: var(--font-serif-brand);
+}
+
+/* Custom border thickness utilities matching GoaBuilds */
+.border-2\.5 {
+  border-width: 2.5px;
+}
+.border-3 {
+  border-width: 3px;
+}
+.border-b-3 {
+  border-bottom-width: 3px;
+}
+.border-y-3 {
+  border-top-width: 3px;
+  border-bottom-width: 3px;
+}
+.border-l-3 {
+  border-left-width: 3px;
+}
+
+/* Header Navigation & Wipe Button System */
+.bnb-nav {
+  --nav-fg: var(--paper);
+  --nav-bg: var(--ink);
+  --wipe-fill: var(--nav-fg);
+  --wipe-ink: var(--nav-bg);
+  --wipe-bg: transparent;
+  color: var(--nav-fg);
+  transition: transform 0.75s cubic-bezier(0.215, 0.61, 0.355, 1), color 0.3s, background-color 0.3s;
+}
+
+html[data-nav-surface="paper"] .bnb-nav {
+  --nav-fg: var(--ink);
+  --nav-bg: var(--paper);
+}
+
+html[data-nav-surface="cream"] .bnb-nav {
+  --nav-fg: var(--ink);
+  --nav-bg: var(--cream);
+}
+
+html[data-nav-surface="orange"] .bnb-nav {
+  --nav-fg: var(--ink);
+  --nav-bg: var(--orange);
+}
+
+html[data-nav-surface="ink"] .bnb-nav {
+  --nav-fg: var(--paper);
+  --nav-bg: var(--ink);
+}
+
+html[data-scrolled="true"] .bnb-nav {
+  background-color: color-mix(in srgb, var(--nav-bg, #F5EED8) 92%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px solid var(--nav-fg, #050505);
+  box-shadow: 0 4px 20px -2px rgba(5, 5, 5, 0.12);
+}
+
+html[data-scrolled="true"][data-scroll-dir="down"] .bnb-nav:not(:hover):not(:focus-within):not([data-menu-open="true"]) {
+  transform: translateY(-110%);
+}
+
+.bnb-btn {
+  isolation: isolate;
+  border: 2px solid var(--wipe-fill, var(--fg));
+  background: var(--wipe-bg, transparent);
+  height: 36px;
+  color: var(--wipe-fill, var(--fg));
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transition: color 0.45s cubic-bezier(0.215, 0.61, 0.355, 1), border-color 0.3s, background-color 0.3s;
+  display: inline-flex;
+  position: relative;
+}
+
+.bnb-btn::before {
+  content: "";
+  z-index: -1;
+  background: var(--wipe-fill, var(--fg));
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.215, 0.61, 0.355, 1);
+  position: absolute;
+  inset: 0;
+  transform: scaleY(0);
+}
+
+@media (hover: hover) {
+  .bnb-btn:hover {
+    color: var(--wipe-ink, var(--page));
+  }
+  .bnb-btn:hover::before {
+    transform-origin: 50% 0;
+    transform: scaleY(1);
+  }
+}
+
+.bnb-btn:focus-visible {
+  color: var(--wipe-ink, var(--page));
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.bnb-btn:focus-visible::before {
+  transform-origin: 50% 0;
+  transform: scaleY(1);
+}
+
+.bnb-pass {
+  isolation: isolate;
+  transition: color 0.35s cubic-bezier(0.215, 0.61, 0.355, 1);
+  position: relative;
+}
+
+.bnb-pass::before {
+  content: "";
+  z-index: -1;
+  background: var(--paper);
+  transform-origin: 100%;
+  transition: transform 0.35s cubic-bezier(0.215, 0.61, 0.355, 1);
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+}
+
+@media (hover: hover) {
+  .bnb-pass:hover {
+    color: var(--ink);
+  }
+  .bnb-pass:hover::before {
+    transform-origin: 0%;
+    transform: scaleX(1);
+  }
+}
+
+.bnb-menu-underlay {
+  background-color: color-mix(in srgb, var(--paper) 86%, transparent);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 26%, transparent) 1.2px, transparent 1.6px);
+  background-size: 7px 7px;
+}
+
+.halftone {
+  background-image: radial-gradient(var(--ink) 1.5px, transparent 1.8px);
+  background-size: 7px 7px;
+}
+
+/* Keyframes & Motion */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes seagullFly {
+  0% {
+    transform: translateX(-120px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 120px));
+  }
+}
+
+@keyframes seagullWings {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.75) translateY(-2px);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-180px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 180px));
+  }
+}
+
+@keyframes sunMoteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-90px) scale(1.2);
+  }
+}
+
+@keyframes waveFoamWash {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.9) translateY(0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.15) translateY(-3px);
+  }
+}
+
+@keyframes arcadeGleamSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  25%, 100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+}
+
+@keyframes rotate-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: 26s linear infinite marquee;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: 26s linear infinite marquee-reverse;
+}
+
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+.animate-seagull-fly {
+  animation: linear infinite seagullFly;
+}
+
+.animate-seagull-wings {
+  animation: 0.45s ease-in-out infinite seagullWings;
+}
+
+.animate-cloud-drift {
+  animation: linear infinite cloudDrift;
+}
+
+.animate-sun-mote {
+  animation: ease-in-out infinite sunMoteFloat;
+}
+
+.animate-wave-wash {
+  animation: 4s ease-in-out infinite waveFoamWash;
+}
+
+.animate-arcade-gleam {
+  animation: 4s ease-in-out infinite arcadeGleamSweep;
+}
+
+.animate-float {
+  animation: 4s ease-in-out infinite float;
+}
+
+.animate-spin-slow {
+  animation: 20s linear infinite rotate-slow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-seagull-fly,
+  .animate-seagull-wings,
+  .animate-cloud-drift,
+  .animate-sun-mote,
+  .animate-wave-wash,
+  .animate-arcade-gleam,
+  .animate-float,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .bnb-nav,
+  .bnb-btn,
+  .bnb-btn::before,
+  .bnb-pass,
+  .bnb-pass::before {
+    transition: none !important;
+  }
+}
