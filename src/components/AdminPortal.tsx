@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { EVENT_CONFIG } from '../data/siteData';
 import {
+  AdminApiError,
   deleteAdminTeamRecord,
   fetchAdminDashboard,
   getSupabaseClient,
@@ -135,6 +136,7 @@ export function AdminPortal() {
   const [authError, setAuthError] = useState('');
 
   const [dashboard, setDashboard] = useState<AdminDashboardResponse | null>(null);
+  const dashboardRef = useRef<AdminDashboardResponse | null>(null);
   const [loadingData, setLoadingData] = useState(false);
   const [actionError, setActionError] = useState('');
   const [actionBanner, setActionBanner] = useState('');
@@ -158,21 +160,37 @@ export function AdminPortal() {
     };
   }, []);
 
-  const loadDashboardData = useCallback(async (token: string) => {
+  const loadDashboardData = useCallback(async (token: string): Promise<boolean> => {
     setLoadingData(true);
     setActionError('');
     try {
       const data = await fetchAdminDashboard(token);
+      dashboardRef.current = data;
       setDashboard(data);
+      setAuthError('');
+      return true;
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Unable to load dashboard data.';
-      setActionError(msg);
-      if (msg.toLowerCase().includes('forbidden') || msg.toLowerCase().includes('session')) {
+      const isAuthFailure =
+        (err instanceof AdminApiError && (err.status === 401 || err.status === 403)) ||
+        msg.toLowerCase().includes('forbidden') ||
+        msg.toLowerCase().includes('session');
+
+      const displayMessage =
+        err instanceof AdminApiError && err.status === 403
+          ? `Authentication succeeded, but administrator access was denied: ${msg}`
+          : msg;
+
+      setActionError(displayMessage);
+
+      if (isAuthFailure || !dashboardRef.current) {
         await supabase?.auth.signOut();
         setAccessToken(null);
+        dashboardRef.current = null;
         setDashboard(null);
-        setAuthError(msg);
+        setAuthError(displayMessage);
       }
+      return false;
     } finally {
       setLoadingData(false);
     }
@@ -201,6 +219,7 @@ export function AdminPortal() {
     const sub = supabase?.auth.onAuthStateChange((_event, session) => {
       if (!session?.access_token) {
         setAccessToken(null);
+        dashboardRef.current = null;
         setDashboard(null);
       } else {
         setAccessToken(session.access_token);
@@ -230,9 +249,11 @@ export function AdminPortal() {
         return;
       }
 
-      setPassword('');
       setAccessToken(data.session.access_token);
-      await loadDashboardData(data.session.access_token);
+      const loaded = await loadDashboardData(data.session.access_token);
+      if (loaded) {
+        setPassword('');
+      }
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Unable to sign in.');
     } finally {
@@ -243,6 +264,7 @@ export function AdminPortal() {
   const handleSignOut = async () => {
     await supabase?.auth.signOut();
     setAccessToken(null);
+    dashboardRef.current = null;
     setDashboard(null);
     setSelectedTeamId(null);
     setAuthError('');
