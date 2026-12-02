@@ -1,0 +1,9 @@
+# Query: 'DATE TBA (EDITABLE)
+# ContextLines: 1
+
+1 result - 1 file
+
+src/data/siteData.ts:
+  18    durationLabel: '8-Hour Hackathon',
+  19:   eventDateLabel: '11 December 2026',
+  20    countdownTargetIso: '2026-12-11T10:00:00+05:30',
