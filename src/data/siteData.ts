@@ -16,7 +16,7 @@ export const EVENT_CONFIG = {
   prizePoolNote: 'The prize details are coming soon',
   venue: 'N2 Lab, Vidya Bhavan',
   durationLabel: '8-Hour Hackathon',
-  eventDateLabel: 'DATE TBA (EDITABLE)',
+  eventDateLabel: '11 December 2026',
   countdownTargetIso: '2026-12-11T10:00:00+05:30',
   registrationHours: '9:00 AM – 10:00 AM',
   hackathonHours: '10:00 AM – 6:00 PM',
