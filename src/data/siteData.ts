@@ -445,7 +445,7 @@ export const IDEATION_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'ORIGINALITY',
     tagline: 'Fresh perspective and creative thinking in how your team approaches the problem.',
     color: '#FF4B18',
-    badge: '25% (EDITABLE)',
+    badge: 'ORIGINALITY',
     question: 'Does this concept offer an original angle beyond standard textbook ideas?',
     liveTip: 'Highlight what makes your team’s approach distinct right in your opening pitch.',
     greenFlags: [
@@ -467,7 +467,7 @@ export const IDEATION_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'PROBLEM ID',
     tagline: 'How clearly and specifically the team defines the real-world challenge.',
     color: '#087FE5',
-    badge: '20% (EDITABLE)',
+    badge: 'PROBLEM',
     question: 'Who experiences this problem, and did the team pinpoint the exact root cause?',
     liveTip: 'Keep your problem statement focused on a single concrete user pain point.',
     greenFlags: [
@@ -489,7 +489,7 @@ export const IDEATION_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'RELEVANCE',
     tagline: 'Meaningful alignment with one of the four innovation domains and real-world need.',
     color: '#008B69',
-    badge: '20% (EDITABLE)',
+    badge: 'RELEVANCE',
     question: 'How strongly does the proposal fit Healthcare, Open Innovation, AI/ML, or Education?',
     liveTip: 'Connect your idea directly to the chosen domain and explain why it matters now.',
     greenFlags: [
@@ -511,7 +511,7 @@ export const IDEATION_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'FEASIBILITY',
     tagline: 'Realistic ability for a 3-member first-year team to prototype the core in 8 hours.',
     color: '#d97706',
-    badge: '15% (EDITABLE)',
+    badge: 'FEASIBILITY',
     question: 'Can this team realistically build a working MVP version during the Final 16 buildathon?',
     liveTip: 'Show judges a simple, clear plan for what you will build between 10 AM and 5 PM.',
     greenFlags: [
@@ -533,7 +533,7 @@ export const IDEATION_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'IMPACT',
     tagline: 'How meaningfully the solution improves lives, workflows, learning, or communities.',
     color: '#071426',
-    badge: '20% (EDITABLE)',
+    badge: 'IMPACT',
     question: 'If this team builds it well, how valuable will it be to real users?',
     liveTip: 'Explain the measurable difference your idea makes for students, patients, or learners.',
     greenFlags: [
@@ -558,7 +558,7 @@ export const BUILDATHON_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'INNOVATION',
     tagline: 'Inventiveness and smart engineering decisions brought into the working prototype.',
     color: '#FF4B18',
-    badge: '20% (EDITABLE)',
+    badge: 'IMPACT',
     question: 'How creatively did the shortlisted team bring their idea to life in 8 hours?',
     liveTip: 'Call out clever product decisions or creative shortcuts that made your build shine.',
     greenFlags: [
@@ -580,7 +580,7 @@ export const BUILDATHON_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'IMPLEMENTATION',
     tagline: 'Clean architecture, tools chosen, and authentic engineering built during the event.',
     color: '#087FE5',
-    badge: '25% (EDITABLE)',
+    badge: '',
     question: 'How well did the team build the frontend, backend, models, or logic during the 8 hours?',
     liveTip: 'Be ready to briefly explain how your code or model works under the hood.',
     greenFlags: [
@@ -602,7 +602,7 @@ export const BUILDATHON_CRITERIA: JudgingCriterion[] = [
     shortLabel: 'FUNCTIONALITY',
     tagline: 'Whether the live prototype actually runs smoothly and completes its core workflow.',
     color: '#008B69',
-    badge: '25% (EDITABLE)',
+    badge: 'ORIGINALITY',
     question: 'Does the prototype reliably execute its primary feature live on stage?',
     liveTip: 'One reliable working end-to-end flow beats five unfinished tabs.',
     greenFlags: [

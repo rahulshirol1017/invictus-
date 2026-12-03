@@ -107,11 +107,10 @@ export function Judging() {
                   <button
                     type="button"
                     onClick={() => handleStageSwitch('ideation')}
-                    className={`inline-flex items-center gap-1.5 border-2 border-[#050505] px-3.5 py-2 font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-                      stageMode === 'ideation'
+                    className={`inline-flex items-center gap-1.5 border-2 border-[#050505] px-3.5 py-2 font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${stageMode === 'ideation'
                         ? 'bg-[#FFC247] text-[#050505] shadow-[3px_3px_0_0_#050505]'
                         : 'bg-[#F5EED8] text-[#050505]/70 hover:text-[#050505]'
-                    }`}
+                      }`}
                   >
                     <Layers className="size-3.5" />
                     <span>STAGE 01: IDEATION</span>
@@ -119,18 +118,17 @@ export function Judging() {
                   <button
                     type="button"
                     onClick={() => handleStageSwitch('buildathon')}
-                    className={`inline-flex items-center gap-1.5 border-2 border-[#050505] px-3.5 py-2 font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-                      stageMode === 'buildathon'
+                    className={`inline-flex items-center gap-1.5 border-2 border-[#050505] px-3.5 py-2 font-mono text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${stageMode === 'buildathon'
                         ? 'bg-[#FF4B18] text-white shadow-[3px_3px_0_0_#050505]'
                         : 'bg-[#F5EED8] text-[#050505]/70 hover:text-[#050505]'
-                    }`}
+                      }`}
                   >
                     <Layers className="size-3.5" />
                     <span>STAGE 02: FINAL BUILDATHON</span>
                   </button>
                 </div>
                 <span className="font-mono text-xs font-bold text-[#050505]/75 uppercase tracking-wider">
-                  EDITABLE WEIGHTS (100%)
+                  WEIGHTS (100%)
                 </span>
               </div>
 
@@ -145,9 +143,8 @@ export function Judging() {
                       onClick={() => setActiveIdx(idx)}
                       style={{ width: `${pillar.percent}%`, backgroundColor: pillar.color }}
                       title={`${pillar.title}: ${pillar.percent}%`}
-                      className={`h-full relative transition-opacity duration-150 cursor-pointer flex items-center justify-center text-white ${
-                        isActive ? 'ring-2 ring-[#050505] z-10' : 'opacity-85 hover:opacity-100'
-                      }`}
+                      className={`h-full relative transition-opacity duration-150 cursor-pointer flex items-center justify-center text-white ${isActive ? 'ring-2 ring-[#050505] z-10' : 'opacity-85 hover:opacity-100'
+                        }`}
                     >
                       <span className="font-mono text-[10px] font-black tracking-tight hidden md:inline truncate px-1">
                         {pillar.percent}% {pillar.shortLabel}
@@ -166,11 +163,10 @@ export function Judging() {
                       key={pillar.id}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      className={`flex items-center gap-1.5 font-mono text-[11px] font-bold px-2.5 py-1 border-2 transition-all cursor-pointer tabular-nums ${
-                        isActive
+                      className={`flex items-center gap-1.5 font-mono text-[11px] font-bold px-2.5 py-1 border-2 transition-all cursor-pointer tabular-nums ${isActive
                           ? 'border-[#050505] bg-[#FFC247] shadow-[2px_2px_0_0_#050505] text-[#050505] font-black'
                           : 'border-[#050505]/30 hover:border-[#050505] bg-[#F5EED8]/60 text-[#050505]/80'
-                      }`}
+                        }`}
                     >
                       <span>{pillar.shortLabel}</span>
                       <span>({pillar.percent}%)</span>
