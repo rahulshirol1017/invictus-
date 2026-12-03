@@ -103,10 +103,18 @@ export function InfoModal({ route, onClose }: InfoModalProps) {
           role="dialog"
           aria-modal="true"
           className={`relative w-full ${
-            isRegister ? 'max-w-3xl' : 'max-w-2xl'
-          } border-3 border-[#F5EED8] bg-[#050505] text-[#F5EED8] shadow-[8px_8px_0_0_#FF4B18] max-h-[90vh] overflow-y-auto`}
+            isRegister
+              ? 'max-w-3xl border-2 border-[#FFC247] bg-black text-white shadow-[8px_8px_0_0_#FFC247]'
+              : 'max-w-2xl border-3 border-[#F5EED8] bg-[#050505] text-[#F5EED8] shadow-[8px_8px_0_0_#FF4B18]'
+          } max-h-[90vh] overflow-y-auto`}
         >
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b-2 border-[#F5EED8]/20 bg-[#071426] px-5 py-3">
+          <div
+            className={`sticky top-0 z-10 flex items-center justify-between px-5 py-3 ${
+              isRegister
+                ? 'border-b border-white/20 bg-black'
+                : 'border-b-2 border-[#F5EED8]/20 bg-[#071426]'
+            }`}
+          >
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFC247]">
               {isRegister
                 ? 'OPEN REGISTRATION // INVICTUS TECH CLUB'
@@ -118,7 +126,11 @@ export function InfoModal({ route, onClose }: InfoModalProps) {
               type="button"
               onClick={resetAndClose}
               aria-label="Close dialog"
-              className="size-7 border-2 border-[#F5EED8] bg-[#050505] text-[#F5EED8] flex items-center justify-center hover:bg-[#FFC247] hover:text-[#050505] transition-colors cursor-pointer"
+              className={`size-7 flex items-center justify-center transition-colors cursor-pointer ${
+                isRegister
+                  ? 'border border-white/60 bg-black text-white hover:border-[#FFC247] hover:bg-[#FFC247] hover:text-black'
+                  : 'border-2 border-[#F5EED8] bg-[#050505] text-[#F5EED8] hover:bg-[#FFC247] hover:text-[#050505]'
+              }`}
             >
               <X className="size-4" />
             </button>

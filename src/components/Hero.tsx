@@ -152,18 +152,17 @@ export function Hero({ onOpenRegister }: HeroProps) {
           </div>
 
           {/* 4 Event Highlight Tags */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] sm:text-xs font-black uppercase tracking-[0.12em]">
-            <span className="bg-[#008B69] text-white px-3.5 py-1.5 border-2 border-[#050505] shadow-[2px_2px_0_0_#050505]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase tracking-wide">
+            <span className="bg-transparent text-[#E5A93C] px-2.5 py-1 border border-[#E5A93C]/40">
               100% FREE
             </span>
-            <span className="bg-[#FFC247] text-[#050505] px-3.5 py-1.5 border-2 border-[#050505] shadow-[2px_2px_0_0_#050505]">
-              TEAM OF 3
+
+            <span className="bg-transparent text-[#F8F9FA] px-2.5 py-1 border border-[#64748B]/50">
+              EXACTLY 3 MEMBERS
             </span>
-            <span className="bg-[#087FE5] text-white px-3.5 py-1.5 border-2 border-[#050505] shadow-[2px_2px_0_0_#050505]">
-              4 INNOVATION DOMAINS
-            </span>
-            <span className="bg-[#FF4B18] text-white px-3.5 py-1.5 border-2 border-[#050505] shadow-[2px_2px_0_0_#050505]">
-              16 FINALIST TEAMS
+
+            <span className="bg-transparent text-[#F8F9FA] px-2.5 py-1 border border-[#64748B]/50">
+              OPEN REGISTRATION (NO TEAM CAP)
             </span>
           </div>
 
